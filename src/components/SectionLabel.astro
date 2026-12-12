@@ -1,0 +1,13 @@
+---
+/** Eyebrow that echoes the matching nav word: "SERVICES / ROOM BY ROOM" */
+import { nav } from '../data/site';
+interface Props { section: string; label: string; class?: string }
+const { section, label, class: className = '' } = Astro.props;
+const navLabel = nav.find((n) => n.href === `#${section}`)?.label;
+---
+<p class:list={['eyebrow', className]} data-reveal>
+  <span>
+    {navLabel && (<><span>{navLabel}</span><span class="eyebrow-sep" aria-hidden="true">/</span></>)}
+    <span class:list={[navLabel && 'eyebrow-sub']}>{label}</span>
+  </span>
+</p>

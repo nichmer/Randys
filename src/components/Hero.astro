@@ -1,0 +1,45 @@
+---
+import HouseDrawing from './HouseDrawing.astro';
+import { business, allServices, telHref, phoneLabel } from '../data/site';
+const ticker = allServices.map((s) => s.name);
+---
+<section id="top" class="hero section relative overflow-hidden bg-soot !pb-0 pt-[calc(var(--header-h)+2rem)]" aria-labelledby="hero-title">
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="wrap relative grid flex-1 items-center gap-y-6 lg:grid-cols-12 lg:gap-x-6">
+    <div class="relative z-10 lg:col-span-8 lg:col-start-1 lg:row-start-1">
+      <p class="eyebrow text-brass" data-enter style="--d:100">
+        <span>{business.descriptor}</span>
+      </p>
+      <h1 id="hero-title" class="display hero-title mt-7">
+        <span class="line-mask"><span style="--d:150">One call.</span></span>
+        <span class="line-mask"><span style="--d:240">The whole</span></span>
+        <span class="line-mask"><span style="--d:330" class="brass">house.</span></span>
+      </h1>
+      <div class="hero-rule mt-8 max-w-[34rem]" aria-hidden="true"></div>
+      <p class="lead measure mt-7 text-bone/75" data-enter style="--d:520">
+        {business.owner} repairs, remodels, heats and cools the home you live in. Kitchens, baths, basements and decks,
+        furnaces and air conditioners, and the long list of small fixes in between, all under one phone number.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4" data-enter style="--d:640">
+        <a href="#contact" class="btn">Request a visit <span class="arrow" aria-hidden="true">→</span></a>
+        <a href={telHref} class="link-cta text-bone">
+          Call <span class={business.phone ? '' : 'placeholder'}>{phoneLabel}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[42rem] lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:mt-[20%] lg:max-w-none" data-parallax>
+      <HouseDrawing variant="hero" label="Line drawing of a house in cross-section showing the kitchen, bathroom, basement, furnace and deck Randy works on" />
+    </div>
+  </div>
+
+  <div class="relative mt-10 border-t border-brass/15 py-5 lg:mt-6">
+    <div class="marquee" aria-label={`All ${ticker.length} services`}>
+      <div class="marquee-track">
+        <ul>{ticker.map((t) => <li>{t}</li>)}</ul>
+        <ul aria-hidden="true">{ticker.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+</section>

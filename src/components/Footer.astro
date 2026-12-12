@@ -1,0 +1,42 @@
+---
+import Logo from './Logo.astro';
+import { logoPaths } from '../data/logo-paths';
+import { business, nav, telHref, phoneLabel } from '../data/site';
+const w = logoPaths.word;
+const year = new Date().getFullYear();
+---
+<footer class="relative overflow-hidden bg-soot pb-24 pt-16 lg:pb-10 lg:pt-20">
+  <div class="wrap">
+    <div class="grid gap-y-10 md:grid-cols-12 md:gap-x-8">
+      <div class="md:col-span-5">
+        <a href="#top" class="logo inline-flex items-center gap-3" aria-label={`${business.name}, back to top`}><Logo /></a>
+        <p class="mt-5 max-w-[22rem] text-sm text-bone/60">{business.descriptor}. Repairs, remodels and comfort for the whole house.</p>
+      </div>
+      <nav aria-label="Footer" class="md:col-span-3">
+        <p class="eyebrow text-brass"><span>Explore</span></p>
+        <ul class="mt-4 grid gap-1">
+          {nav.map((n) => <li><a class="nav-link" href={n.href}>{n.label}</a></li>)}
+          <li><a class="nav-link" href="#all-services">All services</a></li>
+        </ul>
+      </nav>
+      <div class="md:col-span-4">
+        <p class="eyebrow text-brass"><span>Contact</span></p>
+        <ul class="mt-4 grid gap-3 text-sm text-bone/75">
+          <li><a href={telHref} class:list={['num hover:text-brass', !business.phone && 'placeholder']}>{phoneLabel}</a></li>
+          <li>{business.email ? <a href={`mailto:${business.email}`} class="hover:text-brass">{business.email}</a> : <span class="placeholder">[Email address]</span>}</li>
+          <li class:list={[business.serviceArea.startsWith('[') && 'placeholder']}>{business.serviceArea}</li>
+        </ul>
+        <a href="#contact" class="btn btn--sm mt-6">Request a visit <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="mt-16" data-reveal="fade">
+      <svg class="footer-word" viewBox={`${w.x} ${w.y} ${w.w} ${w.h}`} aria-hidden="true"><path d={w.d} fill="currentColor" /></svg>
+    </div>
+
+    <div class="mt-6 flex flex-col justify-between gap-2 border-t border-bone/10 pt-6 text-xs text-bone/45 sm:flex-row">
+      <p>© {year} {business.name}. All rights reserved.</p>
+      <p>[License # to confirm]</p>
+    </div>
+  </div>
+</footer>

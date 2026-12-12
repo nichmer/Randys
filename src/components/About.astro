@@ -1,0 +1,37 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import Logo from './Logo.astro';
+import { business, phoneLabel, telHref } from '../data/site';
+---
+<section id="about" class="section bg-bone text-umber" aria-labelledby="about-title">
+  <div class="wrap grid items-center gap-y-10 md:grid-cols-12 md:gap-x-10">
+    <figure class="md:col-span-5 lg:col-span-4" data-reveal="wipe">
+      <!-- Replace with a real portrait of Randy at work (4:5). Use <Picture> from astro:assets. -->
+      <div class="portrait-frame grid place-items-center">
+        <div class="flex flex-col items-center gap-4 text-center text-bone/70">
+          <Logo part="mark" class="!h-16 text-brass" />
+          <p class="num text-[.5625rem] tracking-[.16em]">[Portrait of Randy]</p>
+        </div>
+      </div>
+      <figcaption class="mt-3 text-xs text-umber/55">Photo to come: Randy on a job site.</figcaption>
+    </figure>
+
+    <div class="md:col-span-7 lg:col-span-6 lg:col-start-7">
+      <SectionLabel section="about" label={`Meet ${business.owner}`} class="text-oxblood" />
+      <h2 id="about-title" class="display h-section mt-6" data-reveal="lines">
+        <span class="line-mask"><span>The one who</span></span>
+        <span class="line-mask"><span class="text-oxblood">shows up.</span></span>
+      </h2>
+      <p class="lead mt-6 text-umber/80" data-reveal style="--d:100">
+        When you call, you get Randy: the person who looks at the job, explains the options and does the work.
+        <span class="placeholder">[Short bio from Randy: how he got started, what he enjoys working on, and where he's based.]</span>
+      </p>
+      <dl class="facts mt-8 border-t border-umber/20" data-reveal style="--d:180">
+        <div><dt>Years in the trade</dt><dd class="placeholder">[Years]</dd></div>
+        <div><dt>Service area</dt><dd class:list={[business.serviceArea.startsWith('[') && 'placeholder']}>{business.serviceArea}</dd></div>
+        <div><dt>Licensed & insured</dt><dd class="placeholder">[Confirm details]</dd></div>
+        <div><dt>Direct line</dt><dd><a href={telHref} class:list={['underline-offset-4 hover:underline', !business.phone && 'placeholder']}>{phoneLabel}</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>

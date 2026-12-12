@@ -1,0 +1,25 @@
+---
+/**
+ * Randy's logo: a house-shaped mark around an Organetto "R", plus the
+ * outlined wordmark. Both are vector paths, so they render identically
+ * everywhere (favicon, OG image, header) without loading the font.
+ */
+import { logoPaths } from '../data/logo-paths';
+interface Props { part?: 'mark' | 'word' | 'both'; class?: string }
+const { part = 'both', class: className = '' } = Astro.props;
+const r = logoPaths.r;
+const s = 0.05;
+const rx = 50 - (r.w * s) / 2 - r.x * s;
+const w = logoPaths.word;
+---
+{(part === 'mark' || part === 'both') && (
+  <svg class:list={['logo-mark', part === 'mark' && className]} viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 7L92 39V93H8V39Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="miter" />
+    <path d={r.d} transform={`translate(${rx.toFixed(2)} 84) scale(${s})`} fill="currentColor" />
+  </svg>
+)}
+{(part === 'word' || part === 'both') && (
+  <svg class:list={['logo-word', part === 'word' && className]} viewBox={`${w.x} ${w.y} ${w.w} ${w.h}`} aria-hidden="true">
+    <path d={w.d} fill="currentColor" />
+  </svg>
+)}

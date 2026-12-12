@@ -1,0 +1,41 @@
+---
+import { categories, serviceCount } from '../data/site';
+---
+<section id="all-services" class="section bg-bone text-umber" aria-labelledby="index-title">
+  <div class="wrap">
+    <div class="grid gap-y-6 md:grid-cols-12 md:gap-x-8">
+      <div class="md:col-span-6">
+        <p class="eyebrow text-oxblood" data-reveal><span>The full list</span></p>
+        <h2 id="index-title" class="display h-section mt-6" data-reveal="lines">
+          <span class="line-mask"><span>{serviceCount} ways to</span></span>
+          <span class="line-mask"><span class="text-oxblood">help the house.</span></span>
+        </h2>
+      </div>
+      <p class="lead self-end text-umber/75 md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9" data-reveal style="--d:120">
+        Don’t see your project? Ask anyway. If it’s part of a house, there’s a good chance Randy has worked on it.
+      </p>
+    </div>
+
+    <div class="index-cols mt-12 md:mt-16">
+      {categories.map((c, i) => (
+        <div class="index-group" data-reveal style={`--d:${(i % 4) * 80}`}>
+          <h3 class="h-item flex items-baseline justify-between border-b-2 border-umber pb-3 !text-[.6875rem] tracking-[.1em]">
+            {c.title}
+            <span class="num text-oxblood">{String(c.services.length).padStart(2, '0')}</span>
+          </h3>
+          <ul>
+            {c.services.map((s) => (
+              <li>
+                <a class="index-item" href="#contact" data-service={c.title}>
+                  <span class="i-dash" aria-hidden="true"></span>
+                  <span class="i-name">{s}</span>
+                  <span class="i-go" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,197 @@
+---
+/**
+ * Architectural cutaway of a house, drawn in line art (800 × 600 user units).
+ * Each trade lives in its own <g data-zone> so the Services explorer can
+ * highlight and frame it. `variant="hero"` adds annotated callouts and a
+ * draw-in animation; `variant="cam"` wraps it in a zoomable camera group.
+ */
+interface Props {
+  variant?: 'hero' | 'cam';
+  class?: string;
+  label?: string;
+}
+const { variant = 'hero', class: className = '', label = 'Line drawing of a house in cross-section' } = Astro.props;
+
+// Generated details (kept here so the markup stays readable)
+const soil = (() => {
+  let d = '';
+  for (let y = 488; y <= 584; y += 16) {
+    for (let x = 6 + ((y / 16) % 2) * 9; x < 150; x += 18) d += `M${x} ${y}l9 -9`;
+    for (let x = 612 + ((y / 16) % 2) * 9; x < 796; x += 18) d += `M${x} ${y}l9 -9`;
+  }
+  return d;
+})();
+const tileWall = (() => {
+  let d = '';
+  for (let y = 203; y < 268; y += 13) d += `M496 ${y}H592`;
+  for (let x = 512; x < 592; x += 16) d += `M${x} 190V268`;
+  return d;
+})();
+const backsplash = (() => {
+  let d = 'M188 367H360M188 380H360';
+  [354, 367, 380].forEach((y, row) => {
+    for (let x = 188 + (row % 2 ? 10 : 20); x < 360; x += 20) d += `M${x} ${y}v13`;
+  });
+  return d;
+})();
+const balusters = (() => {
+  let d = '';
+  for (let x = 616; x < 756; x += 10) if (x !== 686) d += `M${x} 399V430`;
+  return d;
+})();
+const pickets = (() => {
+  let d = '';
+  for (let x = 20; x <= 62; x += 8) d += `M${x} 466V418l3 -5l3 5V466`;
+  return d;
+})();
+const studs = (() => {
+  let d = 'M176 452H332M176 556H332';
+  for (let x = 262; x <= 330; x += 17) d += `M${x} 452V556`;
+  return d;
+})();
+
+const callouts = [
+  { id: 'doors', px: 220, py: 236, d: 'M220 236H152', tx: 146, ty: 240, anchor: 'end', text: 'STORM WINDOWS' },
+  { id: 'kb', px: 268, py: 384, d: 'M268 384H152', tx: 146, ty: 388, anchor: 'end', text: 'KITCHENS' },
+  { id: 'basement', px: 215, py: 512, d: 'M215 512H152', tx: 146, ty: 516, anchor: 'end', text: 'BASEMENTS' },
+  { id: 'kb', px: 544, py: 232, d: 'M544 232H640', tx: 646, ty: 236, anchor: 'start', text: 'TILE & SHOWERS' },
+  { id: 'deck', px: 700, py: 396, d: 'M700 396V352', tx: 700, ty: 342, anchor: 'middle', text: 'DECKS' },
+  { id: 'hvac', px: 486, py: 522, d: 'M486 522H640', tx: 646, ty: 526, anchor: 'start', text: 'FURNACES' },
+];
+---
+<svg
+  class:list={['house', `house--${variant}`, className]}
+  viewBox="0 0 800 600"
+  role="img"
+  aria-label={label}
+  data-house={variant}
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <g class="cam">
+    <!-- Structure: walls, floors, roof, ground -->
+    <g data-zone="structure" style="--i:0">
+      <path d="M126 172L380 54L634 172M150 170L380 66L610 170" />
+      <path d="M160 170V568M600 170V568M168 178V560M592 178V560M160 170H600" />
+      <path d="M168 296H592M168 304H592M168 436H592M168 444H592M160 568H600M168 560H592" />
+      <path d="M376 178V230M384 178V230M376 230H384M376 304V350M384 304V350M376 350H384" />
+      <path d="M336 448V500M344 448V500M336 500H344" />
+      <circle cx="380" cy="120" r="12" />
+      <path d="M371 116H389M369 120H391M371 124H389" />
+      <path d="M0 470H160M600 470H800" />
+      <path class="soil" d={soil} />
+    </g>
+
+    <!-- Doors & windows -->
+    <g data-zone="doors" style="--i:1">
+      <rect x="214" y="196" width="112" height="78" />
+      <rect x="222" y="204" width="96" height="62" />
+      <path d="M270 204V266M222 235H318M206 279H334" />
+      <rect x="516" y="340" width="64" height="96" class="dash" />
+      <rect x="522" y="346" width="52" height="90" />
+      <rect x="532" y="356" width="32" height="28" />
+      <circle cx="565" cy="398" r="2.5" />
+    </g>
+
+    <!-- Kitchens & baths -->
+    <g data-zone="kb" style="--i:2">
+      <!-- kitchen -->
+      <rect x="188" y="318" width="172" height="36" />
+      <path d="M231 318V354M274 318V354M317 318V354M224 344v6M238 344v6M310 344v6M324 344v6" />
+      <path class="fine" d={backsplash} />
+      <rect x="184" y="392" width="180" height="6" />
+      <rect x="188" y="398" width="172" height="38" />
+      <path d="M188 408H360M231 398V436M274 398V436M317 398V436" />
+      <path d="M266 392V372q0 -8 8 -8h4q6 0 6 6v4" />
+      <!-- bathroom -->
+      <rect x="398" y="200" width="44" height="34" rx="2" />
+      <path d="M402 193H438M392 252H452M422 254V296M418 252V246h8" />
+      <rect x="396" y="254" width="52" height="42" />
+      <rect x="462" y="246" width="20" height="22" rx="2" />
+      <path d="M458 270H488v5q0 12 -11 14v7h-8v-7q-11 -2 -11 -14z" />
+      <path class="fine" d={tileWall} />
+      <rect x="496" y="268" width="96" height="28" rx="4" />
+      <path d="M590 200H568v6M560 206h16l-2 5h-12z" />
+    </g>
+
+    <!-- Electrical -->
+    <g data-zone="electrical" style="--i:3">
+      <path d="M452 304V318M440 318h24l-4 10h-16z" />
+      <path class="dash fine" d="M444 332l-8 14M452 332v16M460 332l8 14" />
+      <rect x="398" y="374" width="10" height="16" rx="1" />
+      <path d="M403 379v6" />
+      <rect x="430" y="418" width="10" height="14" rx="1" />
+      <path d="M433 423v3M437 423v3" />
+      <path d="M270 178V186M262 186h16l-3 6h-10z" />
+    </g>
+
+    <!-- Heating & air -->
+    <g data-zone="hvac" style="--i:4">
+      <rect x="404" y="338" width="18" height="24" rx="3" />
+      <circle cx="413" cy="350" r="5" />
+      <rect x="340" y="448" width="240" height="10" />
+      <rect x="436" y="458" width="44" height="18" />
+      <rect x="430" y="476" width="56" height="84" rx="2" />
+      <path d="M438 490h40M438 496h40M438 502h40" />
+      <rect x="446" y="518" width="24" height="16" rx="1" />
+      <path d="M458 531q-5 -5 0 -10q5 5 0 10z" />
+      <rect x="486" y="462" width="18" height="22" rx="1" />
+      <path d="M490 468h10M490 472h10M490 476h10" />
+      <path d="M560 448V438M550 437h20M554 437v-3M560 437v-3M566 437v-3" />
+      <path class="dash" d="M380 448V304M380 296V240" />
+      <path d="M430 466H174V452H146" />
+      <rect x="92" y="424" width="54" height="46" rx="3" />
+      <circle cx="119" cy="446" r="14" />
+      <circle cx="119" cy="446" r="3" />
+      <path d="M119 432v28M105 446h28" class="fine" />
+      <rect x="536" y="514" width="30" height="46" rx="3" />
+      <path d="M542 522h18M542 528h18M542 534h18" />
+      <rect x="544" y="544" width="14" height="6" />
+    </g>
+
+    <!-- Basement -->
+    <g data-zone="basement" style="--i:5">
+      <rect x="176" y="452" width="80" height="104" />
+      <path d={studs} />
+      <path d="M176 550H256M200 448h12M298 448h12" />
+      <path class="dash fine" d="M206 451l-9 16M206 451l9 16M304 451l-9 16M304 451l9 16" />
+    </g>
+
+    <!-- Decks, fences & carpentry -->
+    <g data-zone="deck" style="--i:6">
+      <rect x="600" y="436" width="162" height="10" />
+      <path d="M600 441H762" class="fine" />
+      <rect x="628" y="446" width="8" height="24" />
+      <rect x="744" y="446" width="8" height="24" />
+      <rect x="602" y="394" width="160" height="5" />
+      <path d="M606 399V436M686 399V436M758 399V436M606 430H758" />
+      <path class="fine" d={balusters} />
+      <path d="M762 446h10v8h10v8h10v8M762 446L792 470" />
+      <rect x="10" y="410" width="6" height="60" />
+      <rect x="70" y="410" width="6" height="60" />
+      <path d="M16 424H70M16 456H70" />
+      <path class="fine" d={pickets} />
+    </g>
+
+    <!-- Repairs & maintenance -->
+    <g data-zone="repairs" style="--i:7">
+      <rect x="334" y="240" width="28" height="24" class="dash" />
+      <path d="M296 288l6 -5l4 3l7 -6" class="fine" />
+      <path d="M226 432h40M232 432v-6h28v6M244 429h4" />
+    </g>
+  </g>
+
+  {variant === 'hero' && (
+    <g class="callouts" aria-hidden="true">
+      {callouts.map((c, i) => (
+        <g class="callout" style={`--c:${i}`} data-callout={c.id}>
+          <path d={c.d} class="leader" />
+          <circle cx={c.px} cy={c.py} r="3.5" class="dot" />
+          <text x={c.tx} y={c.ty} text-anchor={c.anchor}>{c.text}</text>
+        </g>
+      ))}
+    </g>
+  )}
+</svg>

@@ -1,0 +1,33 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import { process } from '../data/site';
+---
+<section id="process" class="section bg-soot" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="grid gap-y-6 md:grid-cols-12 md:gap-x-8">
+      <div class="md:col-span-6">
+        <SectionLabel section="process" label="How it works" class="text-brass" />
+        <h2 id="process-title" class="display h-section mt-6" data-reveal="lines">
+          <span class="line-mask"><span>Simple from</span></span>
+          <span class="line-mask"><span class="text-brass">the first call.</span></span>
+        </h2>
+      </div>
+      <p class="lead self-end text-bone/70 md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9" data-reveal style="--d:120">
+        No call centers, no hand-offs. You talk to Randy about the job, and the job gets done.
+      </p>
+    </div>
+
+    <div class="mt-12 md:mt-16" data-reveal="fade">
+      <div class="process-line hidden md:block" aria-hidden="true"></div>
+      <ol class="grid gap-y-10 md:grid-cols-4 md:gap-x-8">
+        {process.map((s, i) => (
+          <li class="process-step relative pt-0 md:pt-8" data-reveal style={`--d:${200 + i * 120}`}>
+            <span class="step-num" aria-hidden="true">0{i + 1}</span>
+            <h3 class="h-item mt-4">{s.title}</h3>
+            <p class="text-item mt-3 max-w-[18rem] text-bone/65">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

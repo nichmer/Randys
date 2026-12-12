@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Intro from '../components/Intro.astro';
+import Services from '../components/Services.astro';
+import ServiceIndex from '../components/ServiceIndex.astro';
+import Comfort from '../components/Comfort.astro';
+import Process from '../components/Process.astro';
+import About from '../components/About.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import { show } from '../data/site';
+---
+<Base>
+  <Hero />
+  <Intro />
+  <Services />
+  <ServiceIndex />
+  <Comfort />
+  <Process />
+  {show.about && <About />}
+  {show.faq && <Faq />}
+  <Contact />
+</Base>

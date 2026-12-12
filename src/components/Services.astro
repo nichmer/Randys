@@ -1,0 +1,75 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import HouseDrawing from './HouseDrawing.astro';
+import { categories } from '../data/site';
+const first = categories[0];
+---
+<section id="services" class="section overflow-hidden bg-soot" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="grid gap-y-6 md:grid-cols-12 md:gap-x-8">
+      <div class="md:col-span-7">
+        <SectionLabel section="services" label="Room by room" class="text-brass" />
+        <h2 id="services-title" class="display h-section mt-6" data-reveal="lines">
+          <span class="line-mask"><span>From the furnace</span></span>
+          <span class="line-mask"><span>to the <span class="text-brass">deck rail.</span></span></span>
+        </h2>
+      </div>
+      <p class="lead self-end text-bone/70 md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9" data-reveal style="--d:120">
+        Pick a part of the house to see what Randy handles there. Everything below is one call away.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-[minmax(0,1fr)] gap-y-6 md:mt-14 lg:grid-cols-12 lg:gap-x-8" data-explorer>
+      <div class="lg:col-span-4" data-reveal>
+        <div class="svc-tabs" role="tablist" aria-label="Service categories" aria-orientation="vertical">
+          {categories.map((c, i) => (
+            <button
+              class="svc-tab"
+              type="button"
+              role="tab"
+              id={`tab-${c.id}`}
+              aria-controls={`panel-${c.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              data-zone={c.zone}
+              data-cam={c.cam.join(',')}
+            >
+              <span class="t-idx">0{i + 1}</span>
+              <span class="t-name">{c.short}</span>
+              <span class="t-count">{String(c.services.length).padStart(2, '0')}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="relative lg:col-span-8" data-reveal style="--d:150">
+        <div class="stage">
+          <HouseDrawing variant="cam" label="House drawing. The selected part of the house is highlighted." />
+          <span class="stage-label" aria-hidden="true">Fig. <span data-fig>01</span> / <span data-fig-name>{first.short}</span></span>
+          <span class="stage-corner right-3 top-3 border-r border-t" aria-hidden="true"></span>
+          <span class="stage-corner bottom-3 left-3 border-b border-l" aria-hidden="true"></span>
+        </div>
+
+        {categories.map((c, i) => (
+          <div
+            class="svc-panel glass-card relative z-10 -mt-10 p-6 sm:mx-6 sm:p-8 lg:-mt-24 lg:ml-auto lg:mr-[-3rem] lg:w-[min(100%,32rem)]"
+            role="tabpanel"
+            id={`panel-${c.id}`}
+            aria-labelledby={`tab-${c.id}`}
+            tabindex="0"
+            hidden={i !== 0}
+          >
+            <h3 class="p-title h-item text-brass">{c.title}</h3>
+            <p class="p-blurb text-item mt-3 text-bone/75">{c.blurb}</p>
+            <ul class="svc-list mt-5 grid gap-x-6 sm:grid-cols-2">
+              {c.services.map((s, j) => <li style={`--i:${j}`}>{s}</li>)}
+            </ul>
+            <a href="#contact" class="p-cta link-cta mt-5 text-bone" data-service={c.title}>
+              Ask about {c.short.toLowerCase()} <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

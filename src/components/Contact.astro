@@ -1,0 +1,226 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import { business, categories, telHref, phoneLabel } from '../data/site';
+
+/**
+ * Netlify Forms: detected at deploy time from data-netlify + name.
+ * With JS it submits via fetch and only shows success if Netlify accepted it;
+ * without JS it posts normally and Netlify redirects to /thank-you/.
+ */
+const FORM_NAME = 'Visit Request';
+const options = [...categories.map((c) => c.title), 'Not sure yet'];
+---
+<section id="contact" class="section overflow-hidden bg-oxblood" aria-labelledby="contact-title">
+  <div class="wrap grid gap-y-10 md:grid-cols-12 md:gap-x-8 lg:gap-x-12">
+    <div class="md:col-span-5 lg:col-span-4">
+      <p class="eyebrow text-brass" data-reveal><span>Request a visit</span></p>
+      <h2 id="contact-title" class="display h-section mt-6" data-reveal="lines">
+        <span class="line-mask"><span>Tell Randy</span></span>
+        <span class="line-mask"><span>what the</span></span>
+        <span class="line-mask"><span class="text-brass">house needs.</span></span>
+      </h2>
+      <p class="lead mt-6 max-w-[26rem] text-bone/75" data-reveal style="--d:100">
+        A few details are enough to start. Randy will get back to you to talk it through and set up a time to look.
+      </p>
+
+      <dl class="mt-10 grid gap-5 border-t border-bone/15 pt-6 text-sm" data-reveal style="--d:180">
+        <div>
+          <dt class="eyebrow text-brass/90"><span>Call or text</span></dt>
+          <dd class="mt-2"><a href={telHref} class:list={['num text-lg text-bone hover:text-brass', !business.phone && 'placeholder']}>{phoneLabel}</a></dd>
+        </div>
+        <div>
+          <dt class="eyebrow text-brass/90"><span>Email</span></dt>
+          <dd class="mt-2">
+            {business.email
+              ? <a href={`mailto:${business.email}`} class="text-bone hover:text-brass">{business.email}</a>
+              : <span class="placeholder">[Email address]</span>}
+          </dd>
+        </div>
+        <div>
+          <dt class="eyebrow text-brass/90"><span>Serving</span></dt>
+          <dd class:list={['mt-2', business.serviceArea.startsWith('[') && 'placeholder']}>{business.serviceArea}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow text-brass/90"><span>Hours</span></dt>
+          <dd class:list={['mt-2', business.hours.startsWith('[') && 'placeholder']}>{business.hours}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="md:col-span-7 lg:col-span-7 lg:col-start-6" data-reveal style="--d:150">
+      <div class="glass-card p-6 sm:p-8 lg:p-10">
+        <form
+          id="contact-form"
+          name={FORM_NAME}
+          method="POST"
+          action="/thank-you/"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          novalidate
+          class="grid gap-x-6 gap-y-5 sm:grid-cols-2"
+        >
+          <input type="hidden" name="form-name" value={FORM_NAME} />
+          <p class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+            <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+          </p>
+
+          <div id="form-summary" class="form-status sm:col-span-2" role="alert" tabindex="-1" hidden></div>
+
+          <div class="field">
+            <label for="f-name">Name<span class="req" aria-hidden="true">*</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-name" />
+            <p id="e-name" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone<span class="req" aria-hidden="true">*</span></label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40" aria-describedby="e-phone" />
+            <p id="e-phone" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email<span class="opt">optional</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="e-email" />
+            <p id="e-email" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-town">Town or zip<span class="opt">optional</span></label>
+            <input id="f-town" name="town" type="text" autocomplete="postal-code" maxlength="80" />
+          </div>
+
+          <fieldset class="field sm:col-span-2">
+            <legend>What needs work?<span class="opt">pick any</span></legend>
+            <div id="services-group" class="grid gap-2 sm:grid-cols-2">
+              {options.map((opt) => (
+                <label class="option">
+                  <input type="checkbox" name="services[]" value={opt} />
+                  <span>{opt}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="field sm:col-span-2">
+            <label for="f-message">Tell Randy about the job<span class="req" aria-hidden="true">*</span></label>
+            <textarea id="f-message" name="message" rows="3" required maxlength="5000" aria-describedby="e-message" placeholder="What's going on, and how soon do you need it handled?"></textarea>
+            <p id="e-message" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <fieldset class="field sm:col-span-2">
+            <legend>Best way to reach you</legend>
+            <div class="grid grid-cols-3 gap-2">
+              {['Call', 'Text', 'Email'].map((m, i) => (
+                <label class="option justify-center sm:justify-start">
+                  <input type="radio" name="contactPreference" value={m} checked={i === 0} />
+                  <span>{m}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="mt-2 flex flex-col items-start gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+            <button type="submit" class="btn" data-submit>
+              <span data-label>Send request</span><span class="arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="max-w-[18rem] text-[.8125rem] leading-snug text-bone/60">
+              <span class="text-brass">*</span> Required. Your details are only used to respond to this request.
+            </p>
+          </div>
+        </form>
+
+        <div id="form-success" class="form-status" role="status" tabindex="-1" hidden>
+          <p class="h-item text-brass">Thanks. Your request is in.</p>
+          <p class="mt-3 text-bone/80">Randy will be in touch using the contact details you gave.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ fallbackPhone: business.phone }}>
+  (() => {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+    const summary = document.getElementById('form-summary');
+    const success = document.getElementById('form-success');
+    const submit = form.querySelector('[data-submit]');
+    const label = submit.querySelector('[data-label]');
+    const boxes = [...form.querySelectorAll('input[name="services[]"]')];
+
+    const rules = {
+      name: (v) => (v.trim() ? '' : 'Please enter your name.'),
+      phone: (v) =>
+        !v.trim() ? 'Please enter a phone number.'
+        : /^[+()\d\s.\-]{7,}$/.test(v.trim()) ? '' : 'Please enter a valid phone number, like 314-555-0100.',
+      email: (v) => (!v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email, like name@example.com.'),
+      message: (v) => (v.trim().length >= 2 ? '' : 'Please tell Randy a little about the job.'),
+    };
+    const labels = { name: 'Name', phone: 'Phone', email: 'Email', message: 'About the job' };
+
+    const setError = (name, msg) => { const el = document.getElementById('e-' + name); if (el) el.textContent = msg; };
+    function validate(el) {
+      const msg = rules[el.name] ? rules[el.name](el.value) : '';
+      setError(el.name, msg);
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      return msg;
+    }
+    Object.keys(rules).forEach((name) => {
+      const el = form.elements.namedItem(name);
+      el.addEventListener('blur', () => { if (el.value || el.getAttribute('aria-invalid')) validate(el); });
+      el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') validate(el); });
+    });
+
+    // Any "Ask about…" link pre-checks the matching option
+    document.querySelectorAll('[data-service]').forEach((a) => {
+      a.addEventListener('click', () => {
+        const box = boxes.find((b) => b.value === a.dataset.service);
+        if (box) box.checked = true;
+      });
+    });
+
+    function showSummary(html) { summary.innerHTML = html; summary.hidden = false; summary.focus(); }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      summary.hidden = true;
+      const invalid = [];
+      Object.keys(rules).forEach((name) => {
+        const msg = validate(form.elements.namedItem(name));
+        if (msg) invalid.push({ id: 'f-' + name, label: labels[name], msg });
+      });
+      if (invalid.length) {
+        showSummary(
+          '<p class="font-semibold">Please fix ' + (invalid.length === 1 ? 'one field' : invalid.length + ' fields') + ':</p>' +
+          '<ul class="mt-2 list-disc pl-5">' + invalid.map((i) => '<li><a class="underline underline-offset-2" href="#' + i.id + '">' + i.label + '</a>: ' + i.msg + '</li>').join('') + '</ul>'
+        );
+        return;
+      }
+
+      submit.disabled = true;
+      submit.setAttribute('aria-busy', 'true');
+      label.textContent = 'Sending…';
+      try {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString(),
+        });
+        // Only Netlify's own 2xx counts: local dev servers answer 200 to any POST.
+        const fromNetlify = res.headers.has('x-nf-request-id') || /netlify/i.test(res.headers.get('server') || '');
+        if (!res.ok || !fromNetlify) throw new Error('Not accepted by Netlify (status ' + res.status + ')');
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+      } catch (err) {
+        console.error('[visit request]', err);
+        showSummary(
+          '<p class="font-semibold">Your request could not be sent.</p>' +
+          '<p class="mt-1 text-bone/80">Nothing was submitted. Please try again in a moment' +
+          (fallbackPhone ? ', or call Randy at <a class="underline underline-offset-2" href="tel:' + fallbackPhone.replace(/[^\d+]/g, '') + '">' + fallbackPhone + '</a>.' : '.') + '</p>'
+        );
+      } finally {
+        submit.disabled = false;
+        submit.removeAttribute('aria-busy');
+        label.textContent = 'Send request';
+      }
+    });
+  })();
+</script>

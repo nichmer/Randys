@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { business, telHref, phoneLabel } from '../data/site';
+---
+<Base title={`Request received | ${business.name}`} noindex>
+  <section class="section flex min-h-[80svh] items-center bg-oxblood pt-[calc(var(--header-h)+3rem)]">
+    <div class="wrap">
+      <p class="eyebrow text-brass"><span>Request received</span></p>
+      <h1 class="display h-section mt-6">Thanks.<br /><span class="text-brass">Randy will be in touch.</span></h1>
+      <p class="lead measure mt-6 text-bone/75">Need him sooner? Call <a class="underline underline-offset-4" href={telHref}>{phoneLabel}</a>.</p>
+      <a href="/" class="btn mt-10">Back to the site <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>

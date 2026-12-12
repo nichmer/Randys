@@ -1,0 +1,53 @@
+---
+import Logo from './Logo.astro';
+import { business, nav, telHref, phoneLabel } from '../data/site';
+---
+<header id="site-header" class="site-header">
+  <div class="wrap flex h-full items-center justify-between gap-6">
+    <a href="#top" class="logo flex items-center gap-3" aria-label={`${business.name}, back to top`}>
+      <Logo />
+    </a>
+
+    <nav aria-label="Primary" class="hidden lg:block">
+      <ul class="flex items-center gap-9">
+        {nav.map((n) => (
+          <li><a class="nav-link" href={n.href} data-spy={n.href.slice(1)}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-6 lg:flex">
+      <a href={telHref} class="nav-link !text-bone/80 hover:!text-bone">
+        <span class={business.phone ? '' : 'placeholder'}>{phoneLabel}</span>
+      </a>
+      <a href="#contact" class="btn btn--sm">Request a visit <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+
+    <button class="menu-toggle lg:hidden" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-toggle>
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div id="mobile-menu" class="mobile-menu lg:hidden" data-menu hidden>
+  <nav aria-label="Mobile" class="wrap flex min-h-full flex-col pb-10 pt-6">
+    <ul>
+      {nav.map((n, i) => (
+        <li><a class="m-link" href={n.href} style={`--i:${i}`}>{n.label}<small>0{i + 1}</small></a></li>
+      ))}
+      <li><a class="m-link" href="#contact" style={`--i:${nav.length}`}>Request a visit<small>→</small></a></li>
+    </ul>
+    <div class="mt-auto pt-10 text-sm text-bone/70">
+      <p class="eyebrow text-brass">Call {business.owner}</p>
+      <a href={telHref} class="num mt-3 block text-xl text-bone"><span class={business.phone ? '' : 'placeholder'}>{phoneLabel}</span></a>
+    </div>
+  </nav>
+</div>
+
+<div class="call-bar" data-call-bar>
+  <a href={telHref}>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+    Call {business.owner}
+  </a>
+  <a href="#contact">Request a visit</a>
+</div>

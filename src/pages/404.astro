@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { business } from '../data/site';
+---
+<Base title={`Page not found | ${business.name}`} noindex>
+  <section class="section flex min-h-[80svh] items-center bg-soot pt-[calc(var(--header-h)+3rem)]">
+    <div class="wrap">
+      <p class="eyebrow text-brass"><span>404</span></p>
+      <h1 class="display h-section mt-6">This page<br /><span class="text-brass">needs a repair.</span></h1>
+      <a href="/" class="btn mt-10">Back home <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>
