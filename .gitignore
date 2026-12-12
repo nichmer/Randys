@@ -7,10 +7,10 @@ dist/
 *.key
 .DS_Store
 
-# Fontspring DEMO font: not licensed for redistribution. Add the licensed
-# webfont at public/fonts/organetto-semiexp-bold.woff2 once purchased.
+# Original Fontspring DEMO .otf stays local. The web build of the demo is
+# committed in public/fonts/ for previews; replace it with the licensed
+# webfont before launch (see README).
 *.otf
-public/fonts/organetto-*.woff2
 
 # Local tooling
 .claude/
